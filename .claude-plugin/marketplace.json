@@ -1,0 +1,11 @@
+{
+  "name": "technical-writer",
+  "owner": { "name": "TheDivic", "url": "https://github.com/TheDivic" },
+  "plugins": [
+    {
+      "name": "technical-writer",
+      "source": "./",
+      "description": "Write technical docs people actually read: proposals, RFCs, design and architecture docs, ADRs, postmortems, runbooks, READMEs, tutorials, how-tos and reference."
+    }
+  ]
+}

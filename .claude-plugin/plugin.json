@@ -1,0 +1,10 @@
+{
+  "name": "technical-writer",
+  "version": "1.0.0",
+  "description": "Write technical docs people actually read: proposals, RFCs, design and architecture docs, ADRs, postmortems, runbooks, READMEs, tutorials, how-tos and reference.",
+  "author": { "name": "TheDivic", "url": "https://github.com/TheDivic" },
+  "homepage": "https://github.com/TheDivic/technical-writer",
+  "repository": "https://github.com/TheDivic/technical-writer",
+  "license": "MIT",
+  "keywords": ["documentation", "technical-writing", "rfc", "adr", "architecture", "diataxis"]
+}
