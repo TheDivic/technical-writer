@@ -6,17 +6,21 @@ The usual failure of AI-written docs is a long investigation dumped onto the pag
 
 ## What it changes
 
-Without the skill, an agent writing a proposal tends to produce this:
+The skill changes four things about how an agent writes a document:
 
-> - Billing is slow to change
-> - Go is faster
-> - Rewrite in Go
+| | Without the skill | With it |
+|---|---|---|
+| **Structure** | Findings in the order they were discovered | The conclusion first, then the reasons, then the evidence, with the outline agreed before any prose |
+| **Shape** | Every document is the same wall of bullets | Each type gets its own structure: proposals argue, how-tos give steps, ADRs record a decision, runbooks end in a fix or an escalation |
+| **Facts** | Guesses stated as facts | Every claim traced to a source; anything unconfirmed is hedged or cut |
+| **Review** | One pass by the agent that wrote it | Reviewers who see only the document: a cold reader, a skeptic, a tester who follows the steps literally |
 
-With it, the argument has to be written out, and the weak link shows:
+In test runs, that caught problems a single pass would have shipped:
 
-> Billing changes take three times longer than elsewhere because pricing logic is spread across 140 direct ORM calls, so every change needs manual testing of every invoice path. Rewriting in Go doesn't fix that by itself; isolating pricing into a pure, unit-testable module does. We pick Go only because the rest of the payments stack already uses it.
+- An agent asked to propose replacing cron jobs with an event-driven pipeline drafted a one-sided pitch. The reviewers showed the plan depended on something nobody had checked, so the final proposal asks for a two-week feasibility check first, with a cheaper fallback.
+- Writing an install guide, the tester found a step that fails on a fresh machine. The fact check flagged 9 claims the agent's own notes had marked as unconfirmed.
 
-In testing, the review step also caught things a single pass misses: a heading that contradicted its own section, an install step that fails on a fresh machine, and claims stated as fact that the agent's own notes had marked as unconfirmed.
+Small jobs stay small: a one-section edit took 6 tool calls and no extra agents. The full process is kept for proposals, investigation reports, design specs, postmortems and long documents.
 
 ## Install
 
