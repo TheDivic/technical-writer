@@ -11,13 +11,13 @@ Run these in parallel, each as its own subagent. Ask each for its **top 3 proble
 **Cold reader** (always):
 > You are a capable engineer who has never seen this system or any discussion about it. Read the document below. List the top 3 places where you were confused, had to guess at a term or assumption, or would ask a question before you could act. Quote the passage for each.
 
-**Skeptic** (proposals and design docs):
+**Skeptic** (proposals only: a decision must still be pending):
 > You are a senior engineer who prefers a different solution. Read this proposal and make the strongest case against it. List the top 3 weaknesses: unsupported claims, missing alternatives, steelmen that are really strawmen, risks ignored or understated. Quote the passage for each.
 
 **Decision-maker** (proposals):
 > You are the engineering manager who must approve this. After reading only the first paragraph, state what you are being asked to approve, at what cost and risk. Then list the top 3 things you'd still need to know before saying yes.
 
-**Gap finder** (any argued doc):
+**Gap finder** (proposals, investigation reports, postmortems):
 > List every place where a claim is asserted but the reasoning connecting it to the previous point is missing or weak, or where a conclusion doesn't follow from the evidence given. Quote each.
 
 **Task tester** (tutorials, how-tos, runbooks):
@@ -25,7 +25,17 @@ Run these in parallel, each as its own subagent. Ask each for its **top 3 proble
 
 If commands can be run safely (a sandbox, a scratch directory, staging), have the task tester actually run them. Otherwise, list the untested steps in your delivery note.
 
-**Pick reviewers to fit the doc.** A proposal gets the cold reader, skeptic and decision-maker. A how-to or runbook gets the cold reader and task tester. Other docs under about two pages rarely need more than two reviewers. Add the gap finder only to long argued docs. All of them get the fact check.
+**Pick reviewers by owner.** Every doc also gets the fact check (§2).
+
+| Document | Reviewers |
+|---|---|
+| Proposal, RFC, recommendation | Cold reader, skeptic, decision-maker (add the gap finder if over 2 pages) |
+| Investigation report | Cold reader, gap finder |
+| Design spec | Cold reader, plus a task tester briefed as an engineer who must build from it |
+| ADR | Cold reader |
+| Tutorial, how-to, runbook | Cold reader, task tester |
+| Reference, explanation, README | Cold reader |
+| Postmortem | Cold reader, plus the gap finder briefed to check the causal chain and that no person is named as a cause |
 
 ## 2. Fact check
 
@@ -35,10 +45,10 @@ Every factual claim (numbers, file paths, behaviour, component names, incident c
 
 Run these yourself. For an edit, run only the checks that apply to the changed section.
 
-- [ ] First paragraph alone lets the reader act or decide.
-- [ ] In decision docs, the argument sections' headings, read alone, form the argument. In how-tos and tutorials, the headings form the task's shape. Standard sections (Alternatives, Non-goals, Timeline) keep their standard names.
+- [ ] The first paragraph gives what the type needs up front: the decision and ask (proposal), the finding (investigation report), what is being built (design spec), the decision (ADR), the impact (postmortem), when to use it (how-to, runbook), what you'll build (tutorial), or what the page covers (reference, explanation).
+- [ ] In proposals and investigation reports, the argument sections' headings, read alone, form the argument. In how-tos and tutorials, the headings form the task's shape. Standard sections (Alternatives, Non-goals, Timeline) keep their standard names.
 - [ ] First sentence of each section is its point.
-- [ ] Key points don't overlap, and together cover what a reviewer would ask.
+- [ ] Proposals and investigation reports: key points don't overlap, and together cover what a reviewer would ask.
 - [ ] Each section belongs to one document type (no tutorial inside reference, etc.).
 - [ ] Within the length budget; detail beyond it is in appendices.
 - [ ] Every table compares items on the same attributes; every diagram has a point-stating title and a sentence of reading under it.

@@ -41,13 +41,15 @@ Each type has its own shape. That shape is the outline: no governing thought, no
 *"Why invoice totals are computed once and stored."*
 - Can discuss history, alternatives and opinions.
 - Read away from the keyboard; no steps.
-- Architecture overviews and design rationale belong here.
-- Headings can state claims, as in decision docs.
+- Overviews of how an existing system works, and the rationale behind it, belong here ("How billing works"). Take the diagrams from `architecture.md`; keep this page's structure. A spec the team builds from is a design spec (`architecture.md` §10), not an explanation.
+- Headings may state claims, as in proposals.
 
 ## Common shapes built from the four types
 
 - **README**: what the project is and who it's for (one paragraph) → install and quick start (a tiny tutorial) → links to the how-tos, reference and explanations. Nothing else.
 - **Migration guide**: a how-to. When and why to migrate (two sentences, link to the explanation) → breaking changes as a table (old → new) → steps → verify.
+- **Onboarding docs**: a set, not one page. One tutorial (first day: run it, change something small, ship it), plus links to the how-tos, reference and explanations a newcomer needs first.
+- **Rollout or deployment steps** that aren't triggered by an alert: a how-to. Alert-driven procedures are runbooks (`operational.md`).
 - **Release notes**: reference. Group changes by impact (breaking, new, fixed), one line each, with a link to details. Breaking changes first, with what the reader must do.
 
 ## Common mixing failures
@@ -68,4 +70,4 @@ Don't delete misplaced content; move it to the right page and link: "For why tot
 
 When drafting, name the type in your own instructions and what it excludes, e.g. "How-to guide for partial refunds; reader knows the system; numbered steps with a multi-currency variation; no background, link to the explanation doc instead."
 
-Note: proposals, RFCs and design docs are decision documents, not Diátaxis types. Use `proposal.md` and `architecture.md` for those. After the decision, the design doc usually seeds the first explanation pages.
+Note: proposals, investigation reports, design specs, ADRs and postmortems are not Diátaxis types; SKILL.md routes them to their own owner files. Once a system is built, its proposal and design spec usually seed the first explanation pages.

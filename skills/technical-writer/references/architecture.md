@@ -1,4 +1,6 @@
-# Architecture and system design docs
+# Architecture, design specs and ADRs
+
+This file owns two document types: ADRs (§5) and design specs for approved work (§10). For proposals it supplies diagrams and quality attributes (§9), and for Diátaxis explanations of existing systems it supplies diagrams only; those documents keep their own structure.
 
 An architecture doc must work at several zoom levels, and each diagram shows exactly one. The usual failure is one giant diagram mixing users, services, tables and classes.
 
@@ -34,13 +36,13 @@ A design is only good relative to what it must achieve. State the requirements w
 > - Latency: invoice generation under 2 s at p99.
 > - Recovery: failed payments retried for 72 h, idempotently.
 
-Then walk through failure modes as a table: *what fails → what happens → how we detect it → how we recover.* E.g. payment provider down, worker crashes mid-invoice, event delivered twice. Senior reviewers read this section first.
+Then walk through failure modes as a table: *what fails → what happens → how we detect it → how we recover.* E.g. payment provider down, worker crashes mid-invoice, event delivered twice. Senior reviewers read this section first, so in a design spec it sits in the main body; in a proposal, the top 2–3 failure modes go in the main body and the full table in the appendix.
 
 Also cover cross-cutting concerns where relevant: security, privacy, observability, cost.
 
 ## 5. Architecture Decision Records
 
-Each significant choice gets an ADR (Michael Nygard's format), one page or less, stored in the repo (e.g. `docs/adr/0007-use-go-for-billing.md`):
+Each significant choice gets an ADR (Michael Nygard's format), one page or less, written when the decision is made (or later, to record one that never was), stored in the repo (e.g. `docs/adr/0007-use-go-for-billing.md`):
 
 ```markdown
 # 7. Use Go for the billing service
@@ -114,7 +116,43 @@ sequenceDiagram
 
 ## 9. Where things go in a proposal
 
-- **Main body**, scaled to the length budget: a short proposal gets one before/after container diagram. Add a context diagram, the transition state, 1–2 critical sequences and a quality attributes summary as the budget allows, in roughly that order of priority.
-- **Appendix or linked design doc**: component diagrams, full data model, failure-mode table, ADRs.
+`proposal.md` owns the proposal's structure, opening, headings and budget. This file supplies only:
 
-The proposal convinces; the design doc specifies.
+- **Main body**, scaled to the length budget: a short proposal gets one before/after container diagram. Add a context diagram, the transition state, 1–2 critical sequences, the top 2–3 failure modes and a quality attributes summary as the budget allows, in roughly that order of priority.
+- **Appendix**: component diagrams, full data model, full failure-mode table.
+
+ADRs are written once the proposal is accepted, and linked from it. The proposal convinces; the design spec (§10), written after approval, specifies.
+
+## 10. Design specs for approved work
+
+A design spec tells the team how to build something that has already been approved. Nothing is being argued, so there's no SCQA opening and no alternatives section; link the proposal or ADRs for the why. Headings name the part described.
+
+```markdown
+# <System or feature name>: design spec
+Status: Approved · Owner · Date · Links: proposal, ADRs
+
+## Context
+One paragraph: what is being built, why (link the proposal), and what is out of scope.
+
+## Requirements
+Quality attributes with numbers (§4): correctness, latency, recovery, cost.
+
+## Architecture
+Container diagram (§1), and the before/after and transition state for a migration (§3).
+
+## Key flows
+Sequence diagrams for the 2–3 new or risky flows, including the failure path (§2).
+
+## Data ownership
+Core entities and which component writes each.
+
+## Failure modes
+The full table (§4).
+
+## Rollout
+Phases, the transition state, and how to roll back.
+
+## Open questions
+```
+
+Budget: 3–5 pages for the main body. Component diagrams and the full data model go in an appendix.

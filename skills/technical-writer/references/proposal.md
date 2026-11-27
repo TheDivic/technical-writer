@@ -1,4 +1,6 @@
-# Proposals, RFCs and decision memos
+# Proposals, RFCs and investigation reports
+
+This file owns two document types: proposals (§1–3), which ask for a decision, and investigation reports (§4), which report what was found. Both put the answer first.
 
 A proposal exists to get a decision. It combines three traditions, each solving a different problem:
 
@@ -15,9 +17,9 @@ Governing thought: Rewrite billing in Go over 2 quarters
 ├── Point 1: The current system is blocking the roadmap
 │   ├── 3 of last 5 incidents traced to it (links)
 │   └── Billing features take 3x longer (6 wk vs 2 wk)
-├── Point 2: A rewrite beats a refactor
+├── Point 2: Pricing must be untangled before it can be tested
 │   ├── Pricing logic calls the ORM in 140 places (src/pricing/*)
-│   └── Refactor 9–11 eng-months vs rewrite 10–12
+│   └── No pricing unit tests exist; every change is tested by hand
 └── Point 3: The risk is manageable
     ├── 4-week shadow run before any customer moves
     └── Old system stays live as fallback
@@ -27,13 +29,15 @@ Governing thought: Rewrite billing in Go over 2 quarters
 - **Key line**: 2–5 points, each answering the reader's natural next question ("why?", "how?", "is it safe?"). Check they are MECE: no overlap between points, and nothing a reviewer would ask that none of them covers.
 - **Evidence**: each point's facts sit directly under it. Evidence that supports nothing gets cut.
 
+If you can't write the governing thought, you aren't ready to outline. If it rests on an `UNCERTAIN` note, don't argue past it: either make resolving it part of the ask (a spike, a pilot, a measurement first), or name the dependency in the opening paragraph.
+
 ### The SCQA opening
 
 The first paragraph follows Situation → Complication → Question → Answer:
 
 > Billing processes all customer payments (S). It caused 3 of our last 5 incidents, and every change to it is slow and risky (C). Should we refactor it or rewrite it (Q)? We propose rewriting it in Go over two quarters, shadow-running it against production before switching over (A).
 
-Key points argue *for* the proposal ("The disk outages come from the single VM"). The comparison with other options belongs in the standard "Alternatives considered" section, not in a key point that duplicates it.
+Key points argue *for* the proposal ("The disk outages come from the single VM"). The comparison with other options belongs in the standard "Alternatives considered" section, not in a key point that duplicates it. The exception is a comparison that ends in a recommendation ("which vector database should we use?"): there the comparison is the argument, so its table sits under the first key point, and Alternatives covers only "do nothing" and options outside the table.
 
 Follow it with the key line as a short numbered preview; each item becomes a section, in that order. End the summary with the explicit ask.
 
@@ -110,8 +114,9 @@ SCQA paragraph. Numbered preview of the key line. **We are asking for:** …
 ## <Point 1 as a claim>
 ## <Point 2 as a claim>
 ## <Point 3 as a claim>
-(For a design change: the proposed architecture lives under the relevant point,
- see architecture.md for what to include.)
+(For a design change: the proposed architecture lives under the relevant point.
+ This file owns the structure, opening, headings and budget; architecture.md
+ supplies the diagrams and quality attributes, per its §9.)
 
 ## Alternatives considered
 ## Prior art (optional)
@@ -123,3 +128,32 @@ SCQA paragraph. Numbered preview of the key line. **We are asking for:** …
 ## Appendix
 Detailed evidence, estimates, ADRs, FAQ.
 ```
+
+## 4. Investigation reports
+
+An investigation report tells the reader what was found and why it matters: why p99 latency rose, what a codebase exploration revealed, how three databases compare on our workload. No decision is pending, so it has no alternatives, non-goals or ask. If it ends in a recommendation someone must approve, it's a proposal (§1–3) instead.
+
+Use the pyramid with the conclusion as the governing thought, and an SCQA opening whose answer is the finding:
+
+> Checkout p99 latency rose from 180 ms to 950 ms on 12 November (S, C). What changed (Q)? A new fraud check makes a synchronous call to an external API on every request; disabling it in staging restores 190 ms (A).
+
+- **Key line**: the findings that support the conclusion, most important first. Each one says what was found and the evidence.
+- **Confidence**: say how sure you are and what would change your mind. Unconfirmed findings stay marked as unconfirmed (see SKILL.md Step 4).
+- **What's next**: optional, a short list of follow-ups. Anything that needs approval becomes its own proposal, linked here.
+- **Appendix**: method (what you measured, where, how), raw data, and the limits of the investigation (what you didn't check).
+
+```markdown
+# <The finding as a claim>: e.g. "The new fraud check caused the checkout latency rise"
+Status: Draft · Author · Date
+
+## Summary
+SCQA paragraph. Numbered preview of the findings.
+
+## <Finding 1 as a claim>
+## <Finding 2 as a claim>
+## Confidence and open questions
+## Next steps (optional)
+
+## Appendix: method, data and limits
+```
+

@@ -41,6 +41,7 @@ Rules:
 
 - **Detection gap**: state how long the incident ran before anyone noticed, and how it was noticed. This is usually the most valuable finding.
 - **Action items are specific and owned.** Each one should make the incident impossible, detected sooner or resolved faster. Keep the list short enough that it actually gets done.
+- **Big fixes become proposals.** An action item that needs approval (a rewrite, a new vendor, a budget) becomes its own proposal (`proposal.md`). The postmortem lists it as an action item marked "proposed", with a link.
 - **Uncertain causes stay uncertain.** If the root cause isn't confirmed, say so and list the action item that will confirm it.
 
 ## 2. Runbooks
@@ -82,4 +83,6 @@ Rules:
 - **One alert or symptom per runbook.** Link related runbooks instead of merging them.
 - **Test it.** Run the steps (in staging if needed) and record the date. If you couldn't, say which steps are untested in your delivery note.
 
-Review a runbook with the task tester from `review.md`, briefed as an on-call engineer who has never seen the system.
+A regression or problem that never became an incident (no user impact, no response) is an investigation report (`proposal.md` §4), not a postmortem. Rollout steps that aren't triggered by an alert are a how-to (`diataxis.md`), not a runbook.
+
+Review a runbook with the task tester from `review.md`, briefed as an on-call engineer who has never seen the system. Review a postmortem with the reviewers `review.md` lists for it.
